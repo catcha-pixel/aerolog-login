@@ -1,0 +1,166 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+:root{
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --text:#111827;
+  --muted:#6b7280;
+  --primary:#0f1e32;     /* deep navy to match reference */
+  --ring:#dbe3ef;
+}
+
+html, body { height: 100%; }
+body{
+  margin:0;
+  font-family: "DM Sans", sans-serif;
+  color:var(--text);
+  background:var(--bg);
+}
+
+/* shell */
+.shell{
+  position:relative;
+  max-width:420px;
+  margin:0 auto;
+  padding:24px 16px 40px;
+}
+
+/* toggle buttons (Login / Register) */
+.switcher{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:var(--card);
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(10,35,80,.08);
+  overflow:hidden;
+  margin:16px 0 20px;
+}
+.tab-btn{
+  border:none; background:transparent; padding:14px 12px;
+  font-weight:700; font-size:16px; color:var(--muted); cursor:pointer;
+}
+.tab-btn.active{ color:var(--primary); background:#f2f5fb; }
+
+/* card */
+.form-card{
+  background:var(--card);
+  border-radius:22px;
+  padding:18px 16px 20px;
+  box-shadow:0 12px 36px rgba(10,35,80,.10);
+}
+.form-card.hidden{ display:none; }
+
+.card-illus{ display:flex; justify-content:center; margin:4px 0 2px; }
+
+.title{ margin:4px 2px 0; font-size:28px; line-height:1.15; }
+.subtitle{ margin:4px 2px 14px; color:var(--muted); }
+
+/* fields */
+.field{
+  position:relative;
+  display:block;
+  margin:10px 0;
+}
+.field input{
+  width:100%;
+  padding:14px 44px 14px 44px;
+  border:1.6px solid var(--ring);
+  border-radius:14px;
+  outline:none;
+  font-size:15px;
+  background:#f9fbff;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.field input:focus{
+  border-color:#bfcde6;
+  box-shadow:0 0 0 4px #e8eef9;
+}
+.field .ico{
+  position:absolute; left:14px; top:50%; transform:translateY(-50%);
+  font-size:16px; opacity:.8;
+}
+.eye{
+  position:absolute; right:10px; top:50%; transform:translateY(-50%);
+  border:none; background:transparent; cursor:pointer; font-size:16px;
+}
+
+/* switch */
+.row.between{ display:flex; justify-content:space-between; align-items:center; margin:8px 0 12px; }
+.switch{ display:inline-flex; align-items:center; gap:10px; cursor:pointer; user-select:none; }
+.switch input{ position:absolute; opacity:0; }
+.switch .track{
+  width:40px; height:22px; background:#e2e8f0; border-radius:999px; position:relative; transition:background .15s ease;
+}
+.switch .track::after{
+  content:""; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%;
+  background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.12); transition:transform .15s ease;
+}
+.switch input:checked + .track{ background:#cbd5e1; }
+.switch input:checked + .track::after{ transform:translateX(18px); }
+.switch .switch-label{ color:var(--muted); font-size:14px; }
+
+/* buttons */
+.primary{
+  width:100%;
+  padding:14px 16px;
+  border:none; border-radius:16px;
+  background:var(--primary); color:#fff; font-weight:700; font-size:16px;
+  cursor:pointer;
+  box-shadow:0 10px 20px rgba(15,30,50,.18);
+}
+.primary:active{ transform:translateY(1px); }
+
+.muted{ color:var(--muted); text-align:center; margin:12px 0 0; }
+.small{ font-size:13px; }
+.linklike{ background:none; border:none; color:var(--primary); font-weight:700; cursor:pointer; }
+
+/* responsive tweak for small devices */
+@media (max-width:360px){
+  .title{ font-size:24px; }
+}
+
+/* --- Phone-focused polish --- */
+html {
+  -webkit-text-size-adjust: 100%;        /* prevent odd font scaling on iOS */
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Fill the viewport cleanly on mobile (accounts for address bar heights) */
+.shell{
+  min-height: 100svh;                     /* small viewport unit = best on mobile */
+  padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  padding-top: calc(20px + env(safe-area-inset-top));
+}
+
+/* Ensure iOS doesn't zoom inputs on focus (>=16px) */
+.field input{
+  font-size: 16px;                        /* already close—this locks it in */
+}
+
+/* Make tap targets a hair bigger */
+.primary{ height: 52px; }
+.tab-btn{ padding: 16px 12px; }
+
+/* Keep the background orbs subtle on very small phones */
+@media (max-width: 380px){
+  .bg-ornaments::before{ width: 88vw; opacity: .8; }
+  .dot-lg{ width: 88px; height: 88px; }
+  .subtitle{ font-size: 14px; }
+}
+
+/* Extra-safe bottom inset for devices with home indicator */
+@supports (padding: max(0px)) {
+  .shell{
+    padding-bottom: max(40px, env(safe-area-inset-bottom));
+  }
+}
+
+/* Removes left padding reserved for icon if there's no icon */
+.field.no-ico input {
+  padding-left: 16px;
+}
